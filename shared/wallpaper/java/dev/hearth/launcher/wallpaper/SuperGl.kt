@@ -277,7 +277,7 @@ internal class SuperGl(
                     }
                 }
                 SuperScene.Photo, SuperScene.Flag, SuperScene.Video1, SuperScene.Video2,
-                SuperScene.UsaFlag, SuperScene.UsaWave, SuperScene.UsaEagle, SuperScene.UsaCapitol, SuperScene.UsaElephant -> {
+                SuperScene.UsaFlag, SuperScene.UsaEagle, SuperScene.UsaCapitol, SuperScene.UsaCapitolNight, SuperScene.UsaElephant -> {
                     kind = Kind.PHOTO
                     val photo = when {
                         forScene == SuperScene.Flag -> decodeAsset("planets/iwojima.jpg")

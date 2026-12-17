@@ -46,4 +46,9 @@ Iwo Jima (iwojima.jpg): Foto des Iwo-Jima-Denkmals (U.S. Marine Corps War Memori
 Bildschirmaufnahme aus ZENITHs Wallpaper-Galerie, deren Fotos aus der NASA-Bildbibliothek (images.nasa.gov) kommen. Den Fotografen
 und die Bildnummer kenne ich nicht; NASA-Bilder sind in der Regel gemeinfrei, bei einzelnen können andere Rechte gelten.
 
-USA-Bilder (USA · Stars & Stripes, Rote Welle, Weißkopfseeadler, Kapitol bei Nacht, Roter Elefant): von ZENITH selbst gezeichnet (Vektorgrafik und Code), keine Fotos fremder Urheber, keine Personen, kein Parteilogo.
+USA-Hintergründe (Fotos, alle gemeinfrei – Werke von US-Behörden; Wikimedia Commons, Lizenzangabe dort: "Public domain"):
+- "American Flag in front of a Joshua Tree" (55353459521) – Joshua Tree National Park (NPS), https://commons.wikimedia.org/wiki/File:American_Flag_in_front_of_a_Joshua_Tree_(55353459521).jpg
+- "Bald eagle" (53545682693) – U.S. Fish and Wildlife Service, Midwest Region, https://commons.wikimedia.org/wiki/File:Bald_eagle_(53545682693).jpg
+- "United States Capitol at Dusk" – Architect of the Capitol (USCapitol), https://commons.wikimedia.org/wiki/File:Flickr_-_USCapitol_-_United_States_Capitol_at_Dusk.jpg
+- "Capitol Dome at Night" (8470822427) – Architect of the Capitol (USCapitol), https://commons.wikimedia.org/wiki/File:Capitol_Dome_at_Night_(8470822427).jpg
+Zugeschnitten auf das Hochformat des Telefons (9:20), leicht geschärft. "USA · Elefant der Republikaner": das klassische Emblem, von ZENITH nachgezeichnet, vor einer unscharfen Fassung des Flaggenfotos (ohne Schriftzug; nicht das offizielle Parteilogo).

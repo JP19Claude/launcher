@@ -55,23 +55,23 @@ enum class SuperScene(val label: String, val note: String) {
     ),
     UsaFlag(
         "USA · Stars & Stripes",
-        "Die Flagge der Vereinigten Staaten als wehendes Banner: 50 Sterne im blauen Feld, 13 Streifen, Falten im Wind und Licht von links oben. Von ZENITH selbst gezeichnet, im Stil eines Siebdruck-Plakats. Das Bild folgt der Neigung des Telefons und kommt beim Entsperren näher.",
-    ),
-    UsaWave(
-        "USA · Rote Welle",
-        "Eine rote Welle aus Seide mit weißen und blauen Streifen unter einem Sternenhimmel; dreizehn Sterne im Kreis, einer groß in der Mitte. Von ZENITH selbst gezeichnet, im Stil eines Siebdruck-Plakats.",
+        "Die Flagge der Vereinigten Staaten vor einem Joshua-Baum, mit Sonnenstern – ein echtes Foto (Joshua Tree National Park, gemeinfrei). Das Bild folgt der Neigung des Telefons und kommt beim Entsperren näher.",
     ),
     UsaEagle(
         "USA · Weißkopfseeadler",
-        "Der Weißkopfseeadler mit dem Schild der Stars and Stripes, Olivenzweig und Pfeilen, dreizehn Sterne im Strahlenkranz – im Stil des Wappens, von ZENITH selbst gezeichnet, als Siebdruck-Plakat.",
+        "Ein echter Weißkopfseeadler, von unten vor tiefblauem Himmel – ein Foto des US Fish and Wildlife Service (gemeinfrei).",
     ),
     UsaCapitol(
+        "USA · Kapitol (Dämmerung)",
+        "Das echte Kapitol in Washington in der blauen Stunde, von Zweigen gerahmt – ein Foto des Architekten des Kapitols (gemeinfrei).",
+    ),
+    UsaCapitolNight(
         "USA · Kapitol bei Nacht",
-        "Das Kapitol in Washington im Flutlicht, mit Feuerwerk in Rot, Weiß und Blau über dem Spiegelbecken. Von ZENITH selbst gezeichnet, im Stil eines Siebdruck-Plakats.",
+        "Die Kuppel des echten Kapitols im Flutlicht vor schwarzem Himmel – ein Foto des Architekten des Kapitols (gemeinfrei).",
     ),
     UsaElephant(
-        "USA · Roter Elefant",
-        "Der rote Elefant mit weißen Sternen vor der verblassten Flagge – das alte Wahrzeichen der Republikaner (aus dem 19. Jahrhundert), von ZENITH selbst gezeichnet, als Siebdruck-Plakat, ohne Parteilogo und ohne Personen.",
+        "USA · Elefant der Republikaner",
+        "Das klassische Wahrzeichen der Republikaner – der Elefant mit dem blauen Feld, den drei Sternen und dem weißen Streifen – vor der echten Flagge (Foto aus dem Joshua Tree National Park, gemeinfrei). Das Emblem ist von ZENITH nachgezeichnet, ohne Schriftzug; es ist nicht das offizielle Logo der Partei.",
     ),
     Geometry("Geometrie", "Ein Ikosaeder aus Licht mit einem zweiten Körper darin, die beide umeinander drehen."),
     Photo(
@@ -103,12 +103,12 @@ enum class SuperScene(val label: String, val note: String) {
         "Ein zweites eigenes Video, genauso: Datei wählen, stumm in Endlosschleife, bildfüllend.",
     );
 
-    /** The picture of a scene that ships a picture of its own besides the Iwo Jima photo (drawn by ZENITH itself; in the apps' assets). */
+    /** The picture of a scene that ships a picture of its own besides the Iwo Jima photo (photos in the public domain, and one emblem drawn by ZENITH; in the apps' assets). */
     val asset: String? get() = when (this) {
         UsaFlag -> "usa/usa_flagge.jpg"
-        UsaWave -> "usa/usa_welle.jpg"
         UsaEagle -> "usa/usa_adler.jpg"
         UsaCapitol -> "usa/usa_kapitol.jpg"
+        UsaCapitolNight -> "usa/usa_kapitol_nacht.jpg"
         UsaElephant -> "usa/usa_elefant.jpg"
         else -> null
     }
@@ -316,7 +316,7 @@ class SuperRenderer(val scene: SuperScene, private val photoFile: File? = null, 
         when (scene) {
             SuperScene.Geometry, SuperScene.Mountains, SuperScene.Silk -> Unit
             SuperScene.Photo, SuperScene.Flag, SuperScene.Video1, SuperScene.Video2,
-            SuperScene.UsaFlag, SuperScene.UsaWave, SuperScene.UsaEagle, SuperScene.UsaCapitol, SuperScene.UsaElephant -> {
+            SuperScene.UsaFlag, SuperScene.UsaEagle, SuperScene.UsaCapitol, SuperScene.UsaCapitolNight, SuperScene.UsaElephant -> {
                 loadPhoto()
                 ready = true
                 return
