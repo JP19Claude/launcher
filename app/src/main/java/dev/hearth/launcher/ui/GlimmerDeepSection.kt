@@ -9,6 +9,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import dev.hearth.launcher.data.ShizukuBridge
+import android.content.Intent
+import android.provider.Settings
 import dev.hearth.launcher.system.GlimmerDeep
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -27,6 +29,10 @@ internal fun GlimmerDeepSection() {
     var quiet by remember { mutableStateOf(GlimmerDeep.bannersOff(context)) }
     var report by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
+    var startReport by remember { mutableStateOf<String?>(null) }
+    // The Samsung Now Bar: the settings of this phone that look like its switches (null = not looked yet).
+    var nowBar by remember { mutableStateOf<List<GlimmerDeep.NowBarSetting>?>(null) }
+    var searching by remember { mutableStateOf(false) }
     // (Shizuku is started and allowed outside this screen: looked at again every second while it is open.)
     LaunchedEffect(Unit) {
         while (true) {
@@ -95,6 +101,21 @@ internal fun GlimmerDeepSection() {
                 keep = v
             }
         }
+        if (ready) {
+            ActionRow(
+                label = "Shizuku nach dem Neustart selbst starten lassen",
+                description = startReport
+                    ?: "Gibt Shizuku das Recht, sich nach einem Neustart über das kabellose Debugging wieder zu starten (nötig: neuere Shizuku-Version und WLAN)",
+            ) {
+                scope.launch {
+                    startReport = if (ShizukuBridge.letShizukuStartItself()) {
+                        "Shizuku darf sich jetzt selbst starten – in Shizuku dazu „Beim Start von Android starten“ einschalten"
+                    } else {
+                        "Das hat nicht geklappt – Shizuku ist zu alt oder verweigert es"
+                    }
+                }
+            }
+        }
         if (canWrite || ready) {
             SwitchRow(
                 label = "Banner des Systems aus",
@@ -103,6 +124,51 @@ internal fun GlimmerDeepSection() {
             ) { v ->
                 scope.launch {
                     if (GlimmerDeep.setBannersOff(context, v)) quiet = GlimmerDeep.bannersOff(context)
+                }
+            }
+        }
+    }
+
+    // Samsung: the Now Bar. Glimmer shows what it shows (music, timers, calls, navigation …); removing it is up to Samsung's settings.
+    if (GlimmerDeep.isSamsung()) {
+        Section("Samsung Now Bar") {
+            Note(
+                "Glimmer zeigt dieselben Dinge wie die Now Bar (Musik, Timer, Anrufe, Navigation, Fortschritte), weil beide aus denselben Benachrichtigungen kommen. " +
+                    "Verschwinden lassen kann eine App die Now Bar aber nicht: Samsung hat dafür keinen Hauptschalter – sie geht nur Kategorie für Kategorie aus, unter " +
+                    "Einstellungen → Sperrbildschirm und AOD → Now Bar → Mehr anzeigen.",
+            )
+            ActionRow(
+                label = "Einstellungen öffnen",
+                description = "Dort die Kategorien der Now Bar ausschalten, die Glimmer schon zeigt",
+            ) {
+                runCatching { context.startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            }
+            if (ready) {
+                ActionRow(
+                    label = if (searching) "Suche …" else "Nach Now-Bar-Schaltern suchen (Test)",
+                    description = when (val list = nowBar) {
+                        null -> "Sucht in den Einstellungen dieses Handys nach Schaltern, die wie die der Now Bar heißen. Samsung beschreibt sie nirgends – ob einer wirkt, siehst du beim Ausprobieren"
+                        else -> if (list.isEmpty()) "Nichts gefunden – auf diesem Handy gibt es keinen solchen Schalter, den eine App ändern könnte" else "${list.size} gefunden, unten zum Ausprobieren"
+                    },
+                ) {
+                    if (!searching) {
+                        searching = true
+                        scope.launch {
+                            nowBar = GlimmerDeep.findNowBar()
+                            searching = false
+                        }
+                    }
+                }
+                nowBar.orEmpty().forEach { setting ->
+                    SwitchRow(
+                        label = setting.key,
+                        description = "Einstellung von Samsung (${setting.namespace}) – Glimmer weiß nicht, was genau sie macht; zurückschalten stellt sie wieder her",
+                        checked = setting.value == "1",
+                    ) { v ->
+                        scope.launch {
+                            if (GlimmerDeep.setNowBar(setting, v)) nowBar = GlimmerDeep.findNowBar()
+                        }
+                    }
                 }
             }
         }

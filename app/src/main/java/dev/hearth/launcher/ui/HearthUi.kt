@@ -238,6 +238,17 @@ internal object HearthChangelog {
                     hearth,
                 ),
                 ChangeSection(
+                    "Glimmer allein tiefer im System · Samsung Now Bar", Icons.Rounded.Star, Green,
+                    listOf(
+                        "Rückmeldung: Die Glimmer-App allein soll sich tiefer ins System einbinden lassen, zum Beispiel mit Shizuku – und gefragt wurde, ob sich Glimmer mit der Samsung Now Bar verschmelzen lässt, sodass die Now Bar in Glimmer verschwindet.",
+                        "Die Sektion „Tiefer im System (Shizuku)“ gibt es auch in der Glimmer-App allein (nicht nur in ZENITH). Neu: „Alles einrichten“ hält Glimmer zusätzlich wach – er wird nicht in einen Standby-Eimer gesteckt und darf im Hintergrund laufen, sonst hört ein von Android eingeschläfertes Glimmer auf zu melden. Und „Shizuku nach dem Neustart selbst starten lassen“ spart den Weg über das kabellose Debugging (nötig: neuere Shizuku-Version, WLAN).",
+                        "Die Now Bar: Glimmer zeigt schon dasselbe wie sie (Musik, Timer, Anrufe, Navigation, Fortschritte), weil beide aus denselben Benachrichtigungen kommen. Verschwinden lassen kann eine App die Now Bar aber nicht: Samsung hat keinen Hauptschalter und beschreibt keine Einstellung dafür; sie geht nur Kategorie für Kategorie aus (Einstellungen → Sperrbildschirm und AOD → Now Bar → Mehr anzeigen). Auch in sie hineinzeichnen ist Apps nicht erlaubt.",
+                        "Was Glimmer tun kann (nur auf Samsung, mit Shizuku): „Samsung Now Bar“ in der Sektion öffnet die Einstellungen, und „Nach Now-Bar-Schaltern suchen (Test)“ liest die Einstellungen dieses Handys und listet die, die nach Now Bar heißen (und 0 oder 1 sind). Jede lässt sich ein- und ausschalten, die Rückschaltung stellt sie her. Ob eine wirkt, weiß ich nicht – ich kenne keinen Schalter aus Samsungs Dokumentation.",
+                        "Ehrlich dazu: nicht auf einem Handy ausprobiert. Findet die Suche nichts, geht es nur über Samsungs Einstellungen.",
+                    ),
+                    hearth,
+                ),
+                ChangeSection(
                     "USA-Hintergründe: weniger KI-Look", Icons.Rounded.Star, Blue,
                     listOf(
                         "Rückmeldung: Die USA-Hintergründe sind schon sehr gut, sehen aber viel zu sehr nach KI aus.",

@@ -63,6 +63,13 @@ object GlimmerDeep {
         steps += Step("Zugriff auf Benachrichtigungen", ShizukuBridge.run("cmd notification allow_listener $listener"))
         steps += Step("Vom Akkusparen ausnehmen", ShizukuBridge.run("cmd deviceidle whitelist +$pkg || dumpsys deviceidle whitelist +$pkg"))
         steps += Step("Glimmer darf sich selbst wieder einschalten", ShizukuBridge.run("pm grant $pkg $WRITE_SECURE"))
+        // Stay running: not held back in a standby bucket, background running allowed (a service that Android puts to sleep stops announcing).
+        steps += Step(
+            "Im Hintergrund wach bleiben",
+            ShizukuBridge.run(
+                "am set-standby-bucket $pkg active; cmd appops set $pkg RUN_ANY_IN_BACKGROUND allow; cmd appops set $pkg RUN_IN_BACKGROUND allow; true",
+            ),
+        )
         // (Each one only if the app asks for it at all; one that it does not ask for is no failure.)
         ShizukuBridge.run(
             listOf(
@@ -100,6 +107,42 @@ object GlimmerDeep {
                 true
             }
         }.getOrDefault(false)
+    }
+
+    /** A setting of this phone whose name looks like the Samsung Now Bar's (found by its name; nothing is known about what it does). */
+    class NowBarSetting(val namespace: String, val key: String, val value: String)
+
+    private val NOW_BAR_NAME = Regex("now_?bar|nowbar|live_?(notification|activit|update)|ongoing_?activit", RegexOption.IGNORE_CASE)
+    private val SAFE_KEY = Regex("[A-Za-z0-9_.:-]+")
+
+    /** A Samsung phone (the Now Bar is theirs)? */
+    fun isSamsung(): Boolean = android.os.Build.MANUFACTURER.equals("samsung", ignoreCase = true)
+
+    /**
+     * Looks through the settings of this phone (system, secure, global) for ones named like the Now Bar's that hold 0 or 1. Reading all
+     * settings needs Shizuku. Samsung documents none of these: what is found is shown as it is, and the user decides.
+     */
+    suspend fun findNowBar(): List<NowBarSetting> {
+        val found = ArrayList<NowBarSetting>()
+        for (namespace in listOf("system", "secure", "global")) {
+            val text = ShizukuBridge.output("settings list $namespace") ?: continue
+            for (line in text.lineSequence()) {
+                val at = line.indexOf('=')
+                if (at <= 0) continue
+                val key = line.substring(0, at).trim()
+                val value = line.substring(at + 1).trim()
+                if (SAFE_KEY.matches(key) && NOW_BAR_NAME.containsMatchIn(key) && (value == "0" || value == "1")) {
+                    found += NowBarSetting(namespace, key, value)
+                }
+            }
+        }
+        return found
+    }
+
+    /** Writes one of the settings [findNowBar] found (it can be put back the same way). */
+    suspend fun setNowBar(setting: NowBarSetting, on: Boolean): Boolean {
+        if (!SAFE_KEY.matches(setting.key) || setting.namespace !in listOf("system", "secure", "global")) return false
+        return ShizukuBridge.run("settings put ${setting.namespace} ${setting.key} ${if (on) 1 else 0}")
     }
 
     /** Are the system's own banners (the notifications sliding in from the top) switched off? */
